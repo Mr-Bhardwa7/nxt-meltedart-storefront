@@ -34,6 +34,13 @@ module.exports = {
           80: "#1F2937",
           90: "#111827",
         },
+        candle: {
+          black: "#1A1A1A",       // Deep black
+          darkGray: "#3D3D3D",    // Rich dark gray
+          mutedGold: "#B8A072",   // Soft muted gold
+          gold: "#D4AF37",        // Metallic gold
+          offWhite: "#F5F5F5",    // Luxury off-white
+        },
       },
       borderRadius: {
         none: "0px",

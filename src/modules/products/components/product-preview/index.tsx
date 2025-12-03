@@ -1,12 +1,12 @@
 import { Text } from "@medusajs/ui"
-import { listProducts } from "@lib/data/products"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import Image from "next/image"
+import Thumbnail from "../thumbnail"
+import PreviewPrice from "./price"
 
 export default async function ProductPreview({
-  product,
+   product,
   isFeatured,
   region,
 }: {
@@ -14,7 +14,7 @@ export default async function ProductPreview({
   isFeatured?: boolean
   region: HttpTypes.StoreRegion
 }) {
-  // const pricedProduct = await listProducts({
+   // const pricedProduct = await listProducts({
   //   regionId: region.id,
   //   queryParams: { id: [product.id!] },
   // }).then(({ response }) => response.products[0])
@@ -24,65 +24,65 @@ export default async function ProductPreview({
   // }
 
   const { cheapestPrice } = getProductPrice({
-    product,
+    product: product,
   })
 
   return (
-    <div className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200" data-testid="product-wrapper">
-      {/* Product Image Container */}
-      <div className="relative aspect-square bg-gray-50">
-        {/* Product Image */}
-        {product.thumbnail ? (
-          <Image
-            src={product.thumbnail}
-            alt={product.title}
-            fill
-            className="object-contain p-4"
-            sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
+    <div className="group relative bg-white rounded-2xl shadow-sm overflow-hidden border-2 border-y-[rgb(var(--color-accent))]">
+      <LocalizedClientLink 
+        href={`/products/${product.handle}`} 
+        className="block"
+      >
+        <div className="aspect-[3/4] bg-ui-bg-subtle w-full overflow-hidden">
+          <Thumbnail
+            thumbnail={product.thumbnail}
+            images={product.images}
+            size="full"
+            isFeatured={isFeatured}
+            className="w-full h-full object-cover object-top group-hover:scale-110 transition-all duration-700"
           />
-        ) : product.images?.[0]?.url ? (
-          <Image
-            src={product.images[0].url}
-            alt={product.title}
-            fill
-            className="object-contain p-4"
-            sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <span className="text-gray-400 text-sm">No Image</span>
-          </div>
-        )}
+        </div>
+      </LocalizedClientLink>
+      
+      <div className="p-4 relative">
+        {/* Action Buttons - Hidden on desktop, shown on hover */}
+        <div className="flex flex-wrap justify-between gap-2 w-full absolute px-4 pt-3 z-10 transition-all duration-500 left-0 right-0 group-hover:bottom-20 lg:bottom-5 lg:opacity-0 lg:bg-white lg:group-hover:opacity-100 max-lg:bottom-20 max-lg:py-3 max-lg:bg-white/60">
+          <button 
+            type="button" 
+            title="Add to wishlist" 
+            className="bg-transparent outline-0 border-0 cursor-pointer hover:scale-110 transition-transform"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" />
+            </svg>
+          </button>
+          <button 
+            type="button" 
+            title="Add to cart" 
+            className="bg-transparent outline-0 border-0 cursor-pointer hover:scale-110 transition-transform"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+          </button>
+        </div>
 
-        {/* Add to Cart Button - Bottom Right */}
-        <div className="absolute -bottom-4 right-4">
-          <LocalizedClientLink href={`/products/${product.handle}`}>
-            <button className="w-10 h-10 bg-black/80  hover:bg-black rounded-full flex items-center justify-center shadow-lg transition-colors duration-200">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m0 0h6.5" />
-              </svg>
-            </button>
+        {/* Product Info */}
+        <div className="z-20 relative bg-white">
+          <LocalizedClientLink 
+            href={`/products/${product.handle}`}
+            className="block"
+          >
+            <Text className="text-[15px] font-semibold text-ui-fg-base truncate">
+              {product.title}
+            </Text>
           </LocalizedClientLink>
+          
+          <div className="mt-2">
+            {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
+          </div>
         </div>
-      </div>
-
-      {/* Product Info */}
-      <div className="p-4">
-        {/* Price */}
-        <div className="mb-2">
-          {cheapestPrice && (
-            <span className="text-lg font-bold text-gray-900">
-              {cheapestPrice.calculated_price}
-            </span>
-          )}
-        </div>
-
-        {/* Product Title */}
-        <LocalizedClientLink href={`/products/${product.handle}`}>
-          <Text className="text-sm text-gray-700 hover:text-blue-600 transition-colors duration-200" data-testid="product-title">
-            {product.title}
-          </Text>
-        </LocalizedClientLink>
       </div>
     </div>
   )

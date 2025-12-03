@@ -39,7 +39,7 @@ const Summary = ({ cart }: SummaryProps) => {
         href={"/checkout?step=" + step}
         data-testid="checkout-button"
       >
-        <Button className="w-full h-10">Go to checkout</Button>
+        <Button variant="transparent" className="w-full h-10 bg-[rgb(var(--color-gold))] hover:bg-[rgb(var(--color-secondary))] text-white px-8 py-4  font-medium border-2 border-[rgb(var(--color-secondary))]">Go to checkout</Button>
       </LocalizedClientLink>
     </div>
   )

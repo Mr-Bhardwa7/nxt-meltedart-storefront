@@ -16,47 +16,44 @@ const ImageGallery = ({ images }: ImageGalleryProps) => {
     return null
   }
 
+
   return (
-    <div className="flex gap-4">
-      {/* Thumbnail images on the left */}
-      <div className="flex flex-col gap-2 w-20">
+    <div className="flex flex-row gap-2">
+      {/* Thumbnail Column */}
+      <div className="flex flex-col gap-2 w-16 max-sm:w-10 shrink-0">
         {images.map((image, index) => (
           <button
             key={image.id}
             onClick={() => setSelectedImageIndex(index)}
-            className={`relative w-full aspect-square overflow-hidden border-2 rounded ${
-              selectedImageIndex === index 
-                ? 'border-orange-500' 
-                : 'border-gray-200 hover:border-gray-300'
+            className={`aspect-[64/85] object-cover object-top w-full cursor-pointer border-b-2 transition-colors ${
+              selectedImageIndex === index
+                ? "border-ui-fg-base"
+                : "border-transparent hover:border-ui-fg-muted"
             }`}
           >
-            {!!image.url && (
-              <Image
-                src={image.url}
-                alt={`Product thumbnail ${index + 1}`}
-                fill
-                className="object-cover"
-                sizes="80px"
-              />
-            )}
+            <Image
+              src={image.url}
+              alt={`Product thumbnail ${index + 1}`}
+              width={64}
+              height={85}
+              className="w-full h-full object-cover object-top"
+            />
           </button>
         ))}
       </div>
-      
-      {/* Main product image */}
+
+      {/* Main Image */}
       <div className="flex-1">
-        <Container className="relative aspect-square w-full overflow-hidden bg-white border border-gray-200">
-          {!!images[selectedImageIndex]?.url && (
-            <Image
-              src={images[selectedImageIndex].url}
-              priority={selectedImageIndex <= 2}
-              className="absolute inset-0 object-contain"
-              alt={`Product image ${selectedImageIndex + 1}`}
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-          )}
-        </Container>
+        <div className="relative w-full aspect-[750/800]">
+          <Image
+            src={images[selectedImageIndex]?.url || "/placeholder.png"}
+            alt="Product"
+            fill
+            className="object-top object-cover"
+            priority
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 60vw"
+          />
+        </div>
       </div>
     </div>
   )

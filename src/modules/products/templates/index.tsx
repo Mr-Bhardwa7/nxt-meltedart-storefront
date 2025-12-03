@@ -2,7 +2,6 @@ import React, { Suspense } from "react"
 
 import ImageGallery from "@modules/products/components/image-gallery"
 import ProductActions from "@modules/products/components/product-actions"
-import ProductOnboardingCta from "@modules/products/components/product-onboarding-cta"
 import ProductTabs from "@modules/products/components/product-tabs"
 import RelatedProducts from "@modules/products/components/related-products"
 import ProductInfo from "@modules/products/templates/product-info"
@@ -28,7 +27,6 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
 
   return (
     <>
-      {/* Amazon-style main product container */}
       <div
         className="content-container bg-white py-6 relative"
         data-testid="product-container"
@@ -58,12 +56,12 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
             </div>
           </div>
         </div>
-        
-        {/* Product details section */}
-        <div className="mt-12">
+      </div>
+
+       {/* Product details section */}
+        <div className="mt-12 pb-8 bg-[rgb(var(--color-background))]">
           <ProductTabs product={product} />
         </div>
-      </div>
       
       {/* Related products section */}
       <div

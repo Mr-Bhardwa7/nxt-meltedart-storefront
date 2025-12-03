@@ -1,6 +1,7 @@
 import { HttpTypes } from "@medusajs/types"
 import { Heading, Text } from "@medusajs/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import ProductPrice from "@modules/products/components/product-price"
 
 type ProductInfoProps = {
   product: HttpTypes.StoreProduct
@@ -29,7 +30,7 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
       </Heading>
 
       {/* Rating section */}
-      <div className="flex items-center gap-2">
+      {/* <div className="flex items-center gap-2">
         <div className="flex items-center">
           {[...Array(5)].map((_, i) => (
             <span key={i} className="text-yellow-400 text-lg">★</span>
@@ -39,14 +40,9 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
           4.5 out of 5 stars
         </span>
         <span className="text-gray-500 text-sm">(1,000+ ratings)</span>
-      </div>
+      </div> */}
 
-      {/* Price section */}
-      <div className="flex items-baseline gap-2">
-        <span className="text-3xl font-normal text-gray-900">₹249</span>
-        <span className="text-lg text-gray-500 line-through">₹299</span>
-        <span className="text-sm text-green-600">Save ₹50 (17%)</span>
-      </div>
+      <ProductPrice product={product} />
 
       {/* Key features */}
       <div className="space-y-2">

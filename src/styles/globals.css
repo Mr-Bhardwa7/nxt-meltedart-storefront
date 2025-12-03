@@ -2,18 +2,43 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
-/* MeltedArt Theme Colors */
-:root {
-  --primary-amber: #f59e0b;
-  --primary-amber-light: #fbbf24;
-  --primary-amber-dark: #d97706;
-  --secondary-orange: #ea580c;
-  --secondary-orange-light: #fb923c;
-  --warm-cream: #fef3c7;
-  --warm-beige: #fef7ed;
+@layer base {
+  :root {
+    /* Primary - Deep Burgundy/Wine (luxurious, warm) */
+    --color-primary: 45 25 35;
+    /* #2D1923 */
+
+    /* Secondary - Soft Rose Gold (elegant accent) */
+    --color-secondary: 198 154 140;
+    /* #C69A8C */
+
+    /* Accent - Rich Plum (depth and sophistication) */
+    --color-accent: 70 45 60;
+    /* #462D3C */
+
+    /* Text - Deep Charcoal (readable, professional) */
+    --color-text: 40 35 38;
+    /* #282326 */
+
+    /* Muted - Warm Cream (soft, luxurious background) */
+    --color-muted: 245 240 235;
+    /* #F5F0EB */
+
+    /* Background - Ivory (clean, premium feel) */
+    --color-background: 250 247 243;
+    /* #FAF7F3 */
+
+    /* Optional: Additional luxury colors */
+    --color-gold: 184 144 106;
+    /* #B8906A - for premium touches */
+
+    --color-highlight: 217 185 170;
+    /* #D9B9AA - for hover states */
+  }
 }
 
 @layer utilities {
+
   /* Chrome, Safari and Opera */
   .no-scrollbar::-webkit-scrollbar {
     display: none;
@@ -24,16 +49,16 @@
   }
 
   .no-scrollbar {
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
-  input:focus ~ label,
-  input:not(:placeholder-shown) ~ label {
+  input:focus~label,
+  input:not(:placeholder-shown)~label {
     @apply -translate-y-2 text-xsmall-regular;
   }
 
-  input:focus ~ label {
+  input:focus~label {
     @apply left-0;
   }
 
@@ -46,9 +71,9 @@
   select:-webkit-autofill,
   select:-webkit-autofill:hover,
   select:-webkit-autofill:focus {
-    border: 1px solid #212121;
-    -webkit-text-fill-color: #212121;
-    -webkit-box-shadow: 0 0 0px 1000px #fff inset;
+    border: 1px solid #1A1A1A;
+    -webkit-text-fill-color: #1A1A1A;
+    -webkit-box-shadow: 0 0 0px 1000px #F5F5F5 inset;
     transition: background-color 5000s ease-in-out 0s;
   }
 
@@ -58,6 +83,73 @@
   input[type="search"]::-webkit-search-results-decoration {
     -webkit-appearance: none;
   }
+
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-2 shadow-2xl;
+  }
+
+  .elegant-shadow {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  .elegant-shadow-hover {
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+  }
+
+  /* ------------------------------------------------------------
+     🔥 MOBILE NAV SCROLL ANIMATION (PURE CSS • NO JS)
+     ------------------------------------------------------------ */
+
+  /* Define scroll timeline based on page scroll */
+  @scroll-timeline mobile-nav-scroll {
+    source: auto;
+    orientation: block;
+  }
+
+  /* Search area collapses when scrolling down */
+  .mobile-search-wrapper {
+    animation: collapse-search 1s both;
+    animation-timeline: mobile-nav-scroll;
+    animation-range: 0% 25%;
+  }
+
+  @keyframes collapse-search {
+    0% {
+      opacity: 1;
+      max-height: 60px;
+      margin-top: 0.75rem;
+    }
+
+    100% {
+      opacity: 0;
+      max-height: 0;
+      margin-top: 0;
+    }
+  }
+
+  /* Search icon fades in during scroll */
+  .mobile-search-icon {
+    animation: reveal-icon 1s both;
+    animation-timeline: mobile-nav-scroll;
+    animation-range: 10% 30%;
+  }
+
+  @keyframes reveal-icon {
+    0% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
 }
 
 @layer components {
@@ -65,8 +157,13 @@
     @apply max-w-[1440px] w-full mx-auto px-6;
   }
 
+  /* UPDATED BUTTON STYLES */
   .contrast-btn {
-    @apply px-4 py-2 border border-black rounded-full hover:bg-black hover:text-white transition-colors duration-200 ease-in;
+    @apply px-6 py-3 border-2 border-[#B8A072] text-[#1A1A1A] rounded-full hover:bg-[#B8A072] hover:text-white transition-all duration-300 ease-in-out font-medium;
+  }
+
+  .primary-btn {
+    @apply px-6 py-3 bg-[#D4AF37] text-white rounded-full hover:bg-[#B8A072] transition-all duration-300 ease-in-out font-medium shadow-lg hover:shadow-xl;
   }
 
   .text-xsmall-regular {

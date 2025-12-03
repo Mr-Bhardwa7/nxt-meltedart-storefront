@@ -136,21 +136,22 @@ export default function ProductActions({
           </div>
         )}
 
-        {/* Quantity selector */}
-        <div className="space-y-2">
-          <label className="text-sm font-medium text-gray-700">Quantity:</label>
-          <select className="border border-ui-border-base rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ui-border-interactive bg-ui-bg-field hover:bg-ui-bg-field-hover">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-          </select>
-        </div>
-
         {/* Action buttons */}
-        <div className="space-y-3">
+        <div className="flex flex-wrap pt-8 gap-4">
           <Button
+            type="button"
+            variant="secondary"
+            disabled={!inStock || !selectedVariant}
+            className="px-8 py-4 text-lg font-medium transition-all duration-200 "
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" />
+            </svg>
+              Add to wishlist
+          </Button>
+           <Button
+            type="button"
             onClick={handleAddToCart}
             disabled={
               !inStock ||
@@ -159,32 +160,50 @@ export default function ProductActions({
               isAdding ||
               !isValidVariant
             }
-            className="w-full h-10 bg-amber-600 hover:bg-amber-700 text-white font-medium"
-            isLoading={isAdding}
-            data-testid="add-product-button"
-          >
-            {!selectedVariant && !options
+            className="px-8 py-4 text-lg font-medium transition-all duration-200"
+            >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            
+              {!selectedVariant && !options
               ? "Select variant"
               : !inStock || !isValidVariant
               ? "Out of stock"
-              : "Add to Cart"}
-          </Button>
-          
-          <Button
-            className="w-full h-10 bg-orange-600 hover:bg-orange-700 text-white font-medium"
-            disabled={!inStock || !selectedVariant || !!disabled || isAdding || !isValidVariant}
-          >
-            Buy Now
-          </Button>
+              : isAdding
+              ? "Adding..."
+              : "Add to cart"}
+            </Button>
         </div>
 
+         {/* <div>
+          <h3 className="text-lg font-bold text-slate-900">
+            Select Delivery Location
+          </h3>
+          <p className="text-slate-500 text-sm mt-1">
+            Enter the pincode of your area to check product availability.
+          </p>
+          <div className="flex items-center gap-2 mt-4 max-w-sm">
+            <input
+              type="number"
+              placeholder="Enter pincode"
+              className="bg-gray-100 px-4 py-2.5 text-sm w-full border border-gray-300 outline-0 focus:border-purple-600"
+            />
+            <button
+              type="button"
+              className="border border-purple-600 outline-0 bg-purple-600 hover:bg-purple-700 text-white cursor-pointer px-4 py-2.5 text-sm whitespace-nowrap"
+            >
+              Apply
+            </button>
+          </div>
+        </div> */}
         {/* Delivery info */}
-        <div className="text-sm text-gray-600 space-y-1">
+        {/* <div className="text-sm text-gray-600 space-y-1">
           <div className="flex items-center gap-2">
             <span className="text-green-600">✓</span>
             <span>Free delivery on orders over ₹499</span>
           </div>
-        </div>
+        </div> */}
 
         <MobileActions
           product={product}

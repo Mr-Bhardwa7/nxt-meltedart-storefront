@@ -62,20 +62,6 @@ export default async function RelatedProducts({
           ))}
         </div>
       </div>
-
-      {/* Customers who viewed this item also viewed */}
-      <div className="mb-12">
-        <h2 className="text-xl font-semibold text-gray-900 mb-6">Customers who viewed this item also viewed</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-          {products.slice(0, 5).map((product) => (
-            <Product 
-              key={product.id} 
-              product={product} 
-              region={region}
-            />
-          ))}
-        </div>
-      </div>
     </div>
   )
 }

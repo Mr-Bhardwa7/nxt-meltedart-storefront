@@ -1,29 +1,32 @@
+"use client"
+
 import { Text, clx } from "@medusajs/ui"
 import { VariantPrice } from "types/global"
 
-export default async function PreviewPrice({ price }: { price: VariantPrice }) {
-  if (!price) {
-    return null
-  }
+export default function PreviewPrice({
+  price,
+  className,
+}: {
+  price: VariantPrice
+  className?: string
+}) {
+  const hasDiscount = price.price_type === "sale" && price.original_price
 
   return (
-    <>
-      {price.price_type === "sale" && (
-        <Text
-          className="line-through text-ui-fg-muted"
-          data-testid="original-price"
-        >
+    <div className={clx("flex items-center gap-2", className)}>
+      {hasDiscount && (
+        <Text className="text-sm text-ui-fg-muted font-medium line-through">
           {price.original_price}
         </Text>
       )}
-      <Text
-        className={clx("text-ui-fg-muted", {
-          "text-ui-fg-interactive": price.price_type === "sale",
-        })}
-        data-testid="price"
-      >
+      <Text className="text-sm text-ui-fg-subtle font-medium">
         {price.calculated_price}
       </Text>
-    </>
+      {hasDiscount && price.percentage_diff && (
+        <Text className="text-xs text-ui-fg-interactive font-semibold">
+          -{price.percentage_diff}
+        </Text>
+      )}
+    </div>
   )
 }

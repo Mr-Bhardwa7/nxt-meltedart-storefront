@@ -57,7 +57,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
           <Thumbnail
             thumbnail={item.thumbnail}
             images={item.variant?.product?.images}
-            size="square"
+            size="full"
           />
         </LocalizedClientLink>
       </Table.Cell>
